@@ -1,0 +1,20 @@
+﻿@model IEnumerable<Lesson>
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h2>Available Lessons</h2>
+
+<div class="lesson-container">
+    @foreach (var lesson in Model)
+    {
+        <div class="lesson-card">
+            <h3>@lesson.Title</h3>
+            <p><strong>Category:</strong> @lesson.Category</p>
+            <p><strong>Level:</strong> @lesson.Level</p>
+            <p>@lesson.Description</p>
+            <pre><code>@lesson.Content</code></pre>
+            <p><em>Created on:</em> @lesson.DateCreated.ToShortDateString()</p>
+        </div>
+    }
+</div>

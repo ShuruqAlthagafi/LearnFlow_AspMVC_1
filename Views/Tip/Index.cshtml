@@ -1,0 +1,17 @@
+﻿ @model IEnumerable<Tip>
+@{
+    ViewData["Title"] = "Index";
+}
+
+
+<h2>Tips</h2>
+
+<div class="tip-list">
+    @foreach (var tip in Model)
+    {
+        <div class="tip-item">
+            <p>💡 @tip.Text</p>
+            <small><em>@tip.Category</em> — @tip.DatePosted.ToShortDateString()</small>
+        </div>
+    }
+</div>

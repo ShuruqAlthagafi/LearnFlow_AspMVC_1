@@ -1,0 +1,18 @@
+﻿@model IEnumerable<Category>
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h2>Categories</h2>
+
+<div class="category-container">
+    @foreach (var category in Model)
+    {
+        <div class="category-card">
+          
+            <h3>@Html.Raw(category.Icon) @category.Name</h3>
+            <p>@category.Description</p>
+        </div>
+    }
+</div>
+

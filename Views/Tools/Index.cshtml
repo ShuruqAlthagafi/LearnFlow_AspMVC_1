@@ -1,0 +1,19 @@
+﻿@model IEnumerable<Tools> 
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h2>Available Tools</h2>
+
+<div class="tool-container">
+    @foreach (var tool in Model)
+    {
+        <div class="tool-card">
+            <h3>@tool.Name</h3>
+            <p><strong>Category:</strong> @tool.Category</p>
+            <p>@tool.Description</p>
+            <a href="@tool.Link" target="_blank" class="btn">Visit Tool</a>
+            <p><em>Added on:</em> @tool.DateAdded.ToShortDateString()</p>
+        </div>
+    }
+</div>
